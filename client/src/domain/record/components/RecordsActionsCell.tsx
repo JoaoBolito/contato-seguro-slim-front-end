@@ -5,6 +5,7 @@ import { App, Button, Popconfirm, Space } from 'antd';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { handleServiceError, hasServiceError } from '@domain/@shared/service.helper';
 import { sleep } from '@domain/@shared/sleep';
+import { Involvements } from '@domain/involvement/Involvements';
 
 import { deleteRecord } from '../api/delete-record.service';
 import type { Record } from '../record.type';
@@ -42,7 +43,7 @@ export function RecordsActionsCell({ record }: Props) {
     };
 
     return (
-        <Space size="middle">
+        <Space size="middle"><Involvements record={record} />
             <Button
                 type="text"
                 icon={<EditOutlined />}
