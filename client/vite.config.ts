@@ -18,6 +18,8 @@ export default defineConfig({
     server: {
         watch: {
             usePolling: true,
+            interval: 350,
+            ignored: ['**/.pnpm-store/**', '**/test-results/**', '**/playwright-report/**'],
         },
         host: true,
         /** @see https://v4.vitejs.dev/config/server-options.html#server-https */
