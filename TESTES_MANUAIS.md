@@ -26,3 +26,5 @@ docker compose exec frontend pnpm build
 ```
 
 No Windows, com as dependências locais em client/, passaram 21 testes em três arquivos. ESLint passou e o build de produção concluiu com aviso de tamanho do pacote JS.
+
+No Docker, os mesmos 21 testes, lint e build passaram com o mesmo aviso. As rotas HTTPS /people e /records responderam HTTP 200.

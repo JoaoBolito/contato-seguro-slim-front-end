@@ -1,2 +1,4 @@
 node_modules/
 vendor/
+.env.dev
+docker-compose.override.yml
