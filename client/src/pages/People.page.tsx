@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { Alert, Button, Empty, Flex, Input, Table, Typography } from 'antd';
+import { Alert, Button, Empty, Flex, Grid, Input, Table, Typography } from 'antd';
 
 import { PlusOutlined, SearchOutlined } from '@ant-design/icons';
 import { useResource } from '@domain/@shared/useResource';
@@ -11,6 +11,7 @@ import { PersonModal } from '@domain/person/PersonModal';
 import dayjs from 'dayjs';
 
 export function People() {
+    const compact = !Grid.useBreakpoint().md;
     const { state, reload } = useResource(listPeople);
     const [editing, setEditing] = useState<Person | 'new' | null>(null);
     const [query, setQuery] = useState('');
@@ -42,16 +43,26 @@ export function People() {
                     action={<Button onClick={reload}>Tentar novamente</Button>} />
             ) : (
                 <Table rowKey="id" dataSource={results} loading={state.status === 'loading'}
-                    scroll={{ x: 890 }} pagination={{ defaultPageSize: 10, hideOnSinglePage: true }}
+                    scroll={compact ? undefined : { x: 890 }} pagination={{ defaultPageSize: 10, hideOnSinglePage: true }}
                     locale={{ emptyText: <Empty description={query.trim()
                         ? 'Nenhuma pessoa encontrada.' : 'Nenhuma pessoa cadastrada.'} /> }}
-                    columns={[
-                        { title: 'Ações', width: 180, render: (_, person) =>
-                            <PersonActions person={person} edit={() => setEditing(person)} refresh={reload} /> },
+                    columns={compact ? [{
+                        title: 'Dados e ações',
+                        render: (_, person) => (
+                            <Flex vertical gap="small">
+                                <Typography.Text strong>{person.name}</Typography.Text>
+                                <span>{maskedCpf(person.cpf)} · {dayjs(person.birth_date).format('DD/MM/YYYY')}</span>
+                                <span>{person.email}</span>
+                                <PersonActions person={person} edit={() => setEditing(person)} refresh={reload} />
+                            </Flex>
+                        ),
+                    }] : [
                         { title: 'Nome completo', dataIndex: 'name', sorter: (a, b) => a.name.localeCompare(b.name, 'pt-BR') },
                         { title: 'CPF', dataIndex: 'cpf', render: maskedCpf },
                         { title: 'E-mail', dataIndex: 'email' },
                         { title: 'Nascimento', dataIndex: 'birth_date', render: date => dayjs(date).format('DD/MM/YYYY') },
+                        { title: 'Ações', width: 180, render: (_, person) =>
+                            <PersonActions person={person} edit={() => setEditing(person)} refresh={reload} /> },
                     ]} />
             )}
             {editing && <PersonModal person={editing === 'new' ? undefined : editing}

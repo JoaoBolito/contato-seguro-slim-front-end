@@ -82,6 +82,10 @@ function Panel({ record, close }: { record: Record.Model; close: (anonymous?: bo
         try {
             const response = await addLink(record.id, input);
             if (hasServiceError(response)) {
+                if (!(response instanceof Error) && response.statusCode >= 500) {
+                    app.message.error('Falha ao vincular. Vínculos removidos podem exigir restauração pelo suporte.');
+                    return;
+                }
                 if (response instanceof Error || ![404, 409].includes(response.statusCode))
                     return handleServiceError(app, response);
                 app.message.warning(response.statusCode === 409

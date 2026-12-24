@@ -26,6 +26,10 @@ export function PersonModal({ person, onClose, onSaved }: Props) {
                     form.getFieldInstance('cpf')?.focus();
                     return;
                 }
+                if (!(response instanceof Error) && response.statusCode >= 500) {
+                    app.message.error('Falha ao salvar. Um CPF de cadastro excluído pode exigir restauração pelo suporte.');
+                    return;
+                }
                 return handleServiceError(app, response);
             }
             app.message.success(person ? 'Pessoa atualizada.' : 'Pessoa cadastrada.');
