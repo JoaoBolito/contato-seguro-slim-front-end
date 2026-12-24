@@ -1,0 +1,13 @@
+# Optional Windows overlay. Paths resolve from the base Compose file.
+services:
+  frontend:
+    volumes:
+      - frontend-deps:/app/node_modules
+      - pnpm-cache:/app/.pnpm-store
+  api:
+    volumes:
+      - api-vendor:/var/www/vendor
+volumes:
+  frontend-deps:
+  pnpm-cache:
+  api-vendor:
