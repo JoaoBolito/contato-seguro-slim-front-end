@@ -31,3 +31,7 @@ export function matchesPerson(person: Person, query: string) {
     return normalize(person.name).includes(normalize(query))
         || (number.length > 0 && /^[\d.\s-]+$/.test(query) && person.cpf.includes(number));
 }
+
+export const updatePerson = (id: number, body: NewPerson): Result<unknown> =>
+    Request.put(`/people/${id}`, body);
+export const deletePerson = (id: number): Result<unknown> => Request.delete(`/people/${id}`);

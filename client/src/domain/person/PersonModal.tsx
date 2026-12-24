@@ -4,11 +4,11 @@ import { App, Form, Input, Modal } from 'antd';
 
 import { handleServiceError, hasServiceError } from '@domain/@shared/service.helper';
 
-import { createPerson, digits, formatCpf, type NewPerson } from './person';
+import { createPerson, digits, formatCpf, type NewPerson, type Person, updatePerson } from './person';
 
-type Props = { onClose: () => void; onSaved: () => void };
+type Props = { person?: Person; onClose: () => void; onSaved: () => void };
 
-export function CreatePersonModal({ onClose, onSaved }: Props) {
+export function PersonModal({ person, onClose, onSaved }: Props) {
     const [form] = Form.useForm<NewPerson>();
     const [sending, setSending] = useState(false);
     const app = App.useApp();
@@ -17,9 +17,8 @@ export function CreatePersonModal({ onClose, onSaved }: Props) {
         if (sending) return;
         setSending(true);
         try {
-            const response = await createPerson({
-                ...values, name: values.name.trim(), cpf: digits(values.cpf),
-            });
+            const body = { ...values, name: values.name.trim(), cpf: digits(values.cpf) };
+            const response = await (person ? updatePerson(person.id, body) : createPerson(body));
 
             if (hasServiceError(response)) {
                 if (!(response instanceof Error) && response.statusCode === 409) {
@@ -29,7 +28,7 @@ export function CreatePersonModal({ onClose, onSaved }: Props) {
                 }
                 return handleServiceError(app, response);
             }
-            app.message.success('Pessoa cadastrada.');
+            app.message.success(person ? 'Pessoa atualizada.' : 'Pessoa cadastrada.');
             onSaved();
         } finally {
             setSending(false);
@@ -37,11 +36,11 @@ export function CreatePersonModal({ onClose, onSaved }: Props) {
     }
 
     return (
-        <Modal open title="Cadastrar pessoa" onCancel={onClose} onOk={form.submit}
-            okText="Cadastrar" cancelText="Cancelar" confirmLoading={sending}
+        <Modal open title={person ? 'Editar pessoa' : 'Cadastrar pessoa'} onCancel={onClose} onOk={form.submit}
+            okText={person ? 'Salvar' : 'Cadastrar'} cancelText="Cancelar" confirmLoading={sending}
             closable={!sending} maskClosable={!sending} keyboard={!sending}
             cancelButtonProps={{ disabled: sending }}>
-            <Form form={form} layout="vertical" onFinish={submit} disabled={sending}>
+            <Form initialValues={person && { ...person, cpf: formatCpf(person.cpf) }} form={form} layout="vertical" onFinish={submit} disabled={sending}>
                 <Form.Item name="name" label="Nome completo"
                     rules={[{ required: true, whitespace: true, message: 'Informe o nome completo.' }]}>
                     <Input autoFocus autoComplete="name" />
