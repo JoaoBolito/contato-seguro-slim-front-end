@@ -10,7 +10,7 @@ export default defineConfig({
         rollupOptions: {
             output: {
                 manualChunks: {
-                    framework: ['react', 'react-dom', 'react-router'],
+                    framework: ['react', 'react-dom', 'react-dom/client', 'react-router'],
                 },
             },
         },
