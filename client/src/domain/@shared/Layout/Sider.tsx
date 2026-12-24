@@ -11,6 +11,8 @@ export function Sider({ collapsed, onCollapse, items, selectedKeys }: SiderProps
     return (
         <AntdSider
             width={200}
+            breakpoint="lg"
+            collapsedWidth={60}
             collapsible
             collapsed={collapsed}
             onCollapse={onCollapse}

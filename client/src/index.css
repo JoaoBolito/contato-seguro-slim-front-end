@@ -1,3 +1,38 @@
 body {
     margin: 0;
+    --gutter: clamp(12px, 4vw, 48px);
+}
+
+.ant-layout-content, .ant-layout-has-sider > .ant-layout {
+    min-width: 0;
+}
+
+.ant-table-cell, .ant-list-item-meta-title {
+    overflow-wrap: anywhere;
+}
+
+.summary-link {
+    display: block;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    color: #31455c;
+    border: 1px solid #dde5ee;
+}
+.summary-link:hover, .summary-link:focus-visible {
+    border-color: #1677ff;
+}
+.summary-link strong {
+    display: block;
+    font-size: 32px;
+    color: #102d4f;
+    margin: 6px 0;
+}
+
+@media (max-width: 640px) {
+    .ant-layout-footer { padding: 16px 0; }
+    .ant-drawer-body { padding: 16px !important; }
+    .ant-list-item { flex-wrap: wrap; gap: 8px; }
+    .ant-list-item-meta { min-width: 130px; }
+    .ant-pagination { flex-wrap: wrap; }
 }

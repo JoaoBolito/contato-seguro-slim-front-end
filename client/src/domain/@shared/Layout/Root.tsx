@@ -12,7 +12,7 @@ type Props = {
     content: () => ReactNode,
 }
 
-export function Root({ sider, content }: Props) {    
+export function Root({ sider, content }: Props) {
     const [collapsed, setCollapsed] = useState(false);
 
     return (

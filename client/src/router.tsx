@@ -1,9 +1,6 @@
 import { createBrowserRouter } from 'react-router';
 
-import { Companies } from '@pages/Companies.page';
 import { Dashboard } from '@pages/Dashboard.page';
-import { People } from '@pages/People.page';
-import { Records } from '@pages/Records.page';
 
 import { MainLayout } from './MainLayout';
 
@@ -19,15 +16,15 @@ export const router = createBrowserRouter([
             },
             {
                 path: '/companies',
-                element: <Companies />,
+                lazy: async () => ({ Component: (await import('@pages/Companies.page')).Companies }),
             },
             {
                 path: '/people',
-                element: <People />,
+                lazy: async () => ({ Component: (await import('@pages/People.page')).People }),
             },
             {
                 path: '/records',
-                element: <Records />,
+                lazy: async () => ({ Component: (await import('@pages/Records.page')).Records }),
             },
         ],
     },
