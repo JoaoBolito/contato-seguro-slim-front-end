@@ -43,7 +43,8 @@ export function RecordsActionsCell({ record }: Props) {
     };
 
     return (
-        <Space size="middle"><Involvements record={record} />
+        <Space size="middle" wrap>
+            <Involvements record={record} />
             <Button
                 type="text"
                 icon={<EditOutlined />}
