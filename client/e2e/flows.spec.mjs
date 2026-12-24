@@ -40,13 +40,25 @@ test('falha de rede e nova tentativa', async ({ page }) => {
 
 test('conflito concorrente preserva os campos', async ({ page }) => {
     await page.goto('/people');
-    await page.route('**/people', route => route.request().method() === 'POST'
-        ? route.fulfill({ status: 409, json: { statusCode: 409, error: { description: 'Conflict' } } })
-        : route.continue());
+    let posts = 0;
+    let release;
+    const gate = new Promise(resolve => { release = resolve; });
+    await page.route('**/people', async route => {
+        if (route.request().method() !== 'POST') return route.continue();
+        posts++;
+        await gate;
+        await route.fulfill({ status: 409, json: { statusCode: 409, error: { description: 'Conflict' } } });
+    });
     await fill(page, '01234567890');
-    await button(page.getByRole('dialog'), /^Cadastrar$/).click();
+    const submit = button(page.getByRole('dialog'), /Cadastrar/);
+    await submit.click();
+    await expect.poll(() => posts).toBe(1);
+    await expect(page.getByRole('dialog').getByLabel('Nome completo')).toBeDisabled();
+    await submit.click({ force: true });
+    release();
     await expect(page.getByText('Este CPF já está cadastrado.')).toBeVisible();
     await expect(page.getByRole('dialog').getByLabel('Nome completo')).toHaveValue('Marina Exemplo');
+    expect(posts).toBe(1);
 });
 
 test('troca de relato ignora resposta antiga e evita consultas por linha', async ({ page }) => {

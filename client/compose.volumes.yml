@@ -4,7 +4,16 @@ services:
     volumes:
       - frontend-deps:/app/node_modules
       - pnpm-cache:/app/.pnpm-store
+  database:
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
   api:
+    depends_on:
+      database:
+        condition: service_healthy
     volumes:
       - api-vendor:/var/www/vendor
 volumes:
