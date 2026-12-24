@@ -15,7 +15,7 @@ export function hasServiceError(response: Service.DefaultResponse | Service.Exce
 }
 
 /** @warning Depends on React and Antd! */
-export function handleServiceError({ notification }: useAppProps, response: Service.ExceptionResponse, makeMessage?: MakeMessage): void {
+export function handleServiceError({ notification }: { notification: Pick<useAppProps['notification'], 'error'> }, response: Service.ExceptionResponse, makeMessage?: MakeMessage): void {
     console.log('%cA service error has been detected!', 'background-color: #871f1f; color: white');
 
     if (response instanceof Error)
