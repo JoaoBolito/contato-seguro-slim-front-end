@@ -3,9 +3,9 @@ import AntdSider from 'antd/es/layout/Sider';
 
 import type { RenderSiderProps } from './Root';
 
-type SiderProps = RenderSiderProps & Pick<MenuProps, 'items' | 'defaultSelectedKeys'>;
+type SiderProps = RenderSiderProps & Pick<MenuProps, 'items' | 'selectedKeys'>;
 
-export function Sider({ collapsed, onCollapse, items, defaultSelectedKeys }: SiderProps) {
+export function Sider({ collapsed, onCollapse, items, selectedKeys }: SiderProps) {
     const { token } = theme.useToken();
 
     return (
@@ -20,7 +20,7 @@ export function Sider({ collapsed, onCollapse, items, defaultSelectedKeys }: Sid
                 mode="inline"
                 theme="dark"
                 items={items}
-                defaultSelectedKeys={defaultSelectedKeys}
+                selectedKeys={selectedKeys}
                 style={{ height: '100%', borderRight: 0 }}
             />
         </AntdSider>
