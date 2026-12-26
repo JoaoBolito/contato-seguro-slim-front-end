@@ -1,3 +1,20 @@
+# ADICIONADO PELO CANDIDATO PARA AUXILIAR NA CORREÇÃO DO TESTE 
+## Entrega do desafio técnico
+
+Para configurar e executar o projeto em uma nova instalação,
+consulte o [Guia de instalação](INICIO.md).
+
+### Documentação da solução
+
+- [Plano de design](DESIGN_PLAN.md)
+- [Implementação](IMPLEMENTACAO.md)
+- [Testes manuais](TESTES_MANUAIS.md)
+- [Evidências visuais](evidencias/)
+
+
+================================================================================
+
+
 # Contato Seguro Slim ⚡️
 
 Este projeto é dedicado à etapa técnica do processo seletivo para novos desenvolvedores.
